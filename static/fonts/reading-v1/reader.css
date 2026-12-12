@@ -8,19 +8,56 @@
   unicode-range: U+3040-30FF, U+31F0-31FF, U+FF66-FF9F;
 }
 
-/* 只作用于作品和章节正文。要调字号，改下面的 1.6rem 即可。 */
+/* Fontsource 的拉丁字母子集。字体和许可证都在 latin 目录。 */
+@font-face {
+  font-family: "Fraunces";
+  src: url("latin/fraunces-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Commissioner";
+  src: url("latin/commissioner-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --reading-zh: "Yu Kana", "Web Kana", "Noto Serif SC", "Noto Serif SC Variable", "Noto Serif JP Variable", "Songti SC", serif;
+  --reading-ja: "Yu Mincho", "游明朝", "YuMincho", "Noto Serif JP Variable", "Noto Serif SC Variable", "Hiragino Mincho ProN", serif;
+  --reading-en: "Commissioner", var(--reading-zh);
+}
+
+/* title_lang 只控制作品名和章名。没有标注时沿用主题标题样式。 */
+:is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="ja"] {
+  font-family: var(--reading-ja);
+}
+
+:is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="en"] {
+  font-family: "Fraunces", var(--reading-zh);
+}
+
+/* body_lang 控制正文，局部的 lang 标记可以单独切换字体。 */
 article.main-article > .article-header ~ .article-content {
   --article-font-size: 1.6rem;
   --article-line-height: 1.85;
-  --article-font-family: "Yu Kana", "Web Kana", "Noto Serif SC", "Noto Serif SC Variable", "Noto Serif JP Variable", "Songti SC", serif;
-  --reading-ja: "Yu Mincho", "游明朝", "YuMincho", "Noto Serif JP Variable", "Noto Serif SC Variable", "Hiragino Mincho ProN", serif;
+  --article-font-family: var(--reading-zh);
   font-family: var(--article-font-family);
   font-size: var(--article-font-size);
   line-height: var(--article-line-height);
 }
 
-/* 整句日语（包括共用汉字）可在 Markdown 里用 <span lang="ja">…</span> 标注。 */
-article.main-article > .article-header ~ .article-content:lang(ja),
-article.main-article > .article-header ~ .article-content [lang|="ja"] {
+article.main-article > .article-header ~ .article-content[lang|="ja"],
+article.main-article > .article-content [lang|="ja"] {
   font-family: var(--reading-ja);
+}
+
+article.main-article > .article-header ~ .article-content[lang|="en"],
+article.main-article > .article-content [lang|="en"] {
+  font-family: var(--reading-en);
+}
+
+article.main-article > .article-content [lang|="zh"] {
+  font-family: var(--reading-zh);
 }

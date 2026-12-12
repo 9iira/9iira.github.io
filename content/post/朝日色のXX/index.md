@@ -1,5 +1,6 @@
 ---
 title: "朝日色のXX"
+title_lang: ja
 slug: asahiiro
 description: "太喜欢写同居了，对不起（没在反思"
 date: 2026-01-19T00:00:00+01:00

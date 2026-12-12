@@ -15,7 +15,7 @@
     {{ end }}
 
     <div class="article-title-wrapper">
-        <h2 class="article-title">
+        <h2 class="article-title"{{ with $Page.Params.title_lang }} lang="{{ . }}"{{ end }}>
             <a href="{{ $Page.RelPermalink }}">
                 {{- $Page.Title -}}
             </a>

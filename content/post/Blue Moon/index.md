@@ -1,5 +1,6 @@
 ---
 title: "Blue Moon"
+title_lang: en
 slug: blue-moon
 description: "啊简介"
 date: 2023-08-24T00:00:00+01:00

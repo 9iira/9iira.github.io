@@ -1,5 +1,6 @@
 ---
 title: "Fur-ever"
+title_lang: en
 slug: Fur-ever
 description: "简介"
 date: 2024-09-05T00:00:00+01:00

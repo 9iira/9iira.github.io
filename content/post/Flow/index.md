@@ -1,5 +1,6 @@
 ---
 title: "Flow"
+title_lang: en
 description: "只是在After the Fire之后的坏狗贴贴"
 date: 2026-09-09T20:00:00+01:00
 draft: false

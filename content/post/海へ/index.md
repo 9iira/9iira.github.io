@@ -1,5 +1,6 @@
 ---
 title: "海へ"
+title_lang: ja
 slug: go-to-the-sea
 description: "没头没脑的一点oc流水账小故事"
 date: 2025-12-25T20:00:00+01:00
