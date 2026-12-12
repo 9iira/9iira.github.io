@@ -1,7 +1,7 @@
 ---
 title: "宛如流星一般"
 slug: like-a-shooting-star
-description: "简介什么"
+description: "掴みかけた淡い情も転げ落ちていく。"
 date: 2026-06-15T00:00:00+01:00
 draft: false
 layout: story
@@ -15,4 +15,5 @@ tags:
 comments: true
 ---
 
-说明说明
+wl2的if，有年龄操作，以及因为改动了时间线出现的一堆bug  
+发型是Witness of duel（烈火）× RAD ONEROAD（5周年bfes）

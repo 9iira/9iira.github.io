@@ -1,7 +1,7 @@
 ---
 title: "夢の続きを知りたいのかい？"
 slug: dreamless
-description: "忘记我简介写的什么了（"
+description: "对坏狗相遇之前的事情进行了许多符合我xp的捏造"
 date: 2026-11-06T20:00:00+01:00
 draft: false
 categories:
@@ -10,6 +10,9 @@ categories:
 tags:
   - 冬彰
 comments: true
+author_note: |
+  睡前摸鱼  
+  很多不符合正史，但显然快被学业打死的作者也懒得改了
 ---
 
 “今天没有过来吗？”
