@@ -28,7 +28,7 @@
 
 {{- with (trim (default "" .Params.author_note) " \t\r\n") }}
 <details class="author-note" style="min-width: 0; overflow-wrap: anywhere; background: var(--card-background); color: var(--card-text-color-main); border-radius: var(--card-border-radius); box-shadow: var(--shadow-l1);">
-    <summary style="padding: 1.4rem var(--card-padding); cursor: pointer; color: inherit; font-weight: 600;">Note</summary>
+    <summary style="padding: 1.4rem var(--card-padding); cursor: pointer; color: inherit; font-weight: 600;">Notes</summary>
     <div class="article-content" style="padding-bottom: 1.4rem; overflow-x: auto;">
         {{ $.RenderString (dict "display" "block") . }}
     </div>
