@@ -52,22 +52,25 @@
     0 2px 6px rgba(70, 60, 45, 0.04);
 }
 
-/* 作品列表的卡片简介 */
-.article-list .article-subtitle {
+/* 作品卡片和内页共用的简介 */
+.article-title-wrapper .article-subtitle {
   font-size: 1.5rem;
 }
 
-/* 只调整展开后的 Notes 内容，保留折叠标题的样式 */
-.author-note > .article-content {
-  font-size: 1.4rem;
-  color: var(--card-text-color-secondary);
+/* Notes 标题和内容沿用主题的辅助文字颜色 */
+.author-note {
+  --card-text-color-main: var(--card-text-color-secondary);
 
-  > :first-child {
-    margin-top: 0;
-  }
+  > .article-content {
+    font-size: 1.4rem;
 
-  > :last-child {
-    margin-bottom: 0;
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
   }
 }
 
