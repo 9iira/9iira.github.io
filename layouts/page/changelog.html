@@ -129,7 +129,6 @@
       {{ with strings.TrimSpace (replaceRE "(?s)<!--.*?-->" "" (index $sections 0)) }}
         <div class="article-content">{{ $.RenderString (dict "display" "block") . }}</div>
       {{ end }}
-      {{ $weekdays := slice "日" "月" "火" "水" "木" "金" "土" }}
       {{ $anchors := newScratch }}
       {{ range sort (uniq $years) "value" "desc" }}
         {{ $items := where $entries "year" . }}
@@ -149,7 +148,7 @@
                   <time datetime="{{ $iso }}">
                     <span class="log-month">{{ upper (.date.Format "Jan") }}</span>
                     <span>{{ .date.Format "02" }}</span>
-                    <small lang="ja">{{ index $weekdays (int .date.Weekday) }}</small>
+                    <small lang="en">{{ .date.Format "Mon" }}</small>
                     {{ with strings.TrimSpace (strings.TrimPrefix $iso .label) }}<small>{{ . }}</small>{{ end }}
                   </time>
                 </h2>
