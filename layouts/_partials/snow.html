@@ -1,0 +1,118 @@
+{{/* 把 true 改为 false 即可全站关闭飘雪。 */}}
+{{- $enabled := true -}}
+{{- if $enabled -}}
+<style>
+  #blog-snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    color: #6384a3;
+  }
+  :root[data-scheme="dark"] #blog-snow { color: #dcecf8; }
+  /* 阅读时让雪落在卡片后面。 */
+  .article-page #blog-snow { z-index: -1; }
+
+  #blog-snow svg {
+    position: absolute;
+    top: -24px;
+    animation: snow-fall var(--fall) linear var(--delay) infinite,
+               snow-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+  }
+  @keyframes snow-fall {
+    from { translate: 0 0; }
+    to   { translate: 0 calc(100vh + 24px); }
+  }
+  @keyframes snow-sway {
+    from { transform: translateX(-14px) rotate(-25deg); }
+    to   { transform: translateX(14px) rotate(35deg); }
+  }
+  #snow-toggle {
+    vertical-align: middle;
+    margin-inline-start: .4em;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  #snow-toggle svg { display: block; }
+  #snow-toggle:hover { color: var(--accent-color); }
+  #snow-toggle[aria-pressed="true"] path { display: none; }
+  @media (max-width: 700px) {
+    #blog-snow svg:nth-child(n+9) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    #blog-snow, #snow-toggle { display: none; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="snow-arm" d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3"/>
+    <g id="snow-crystal" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <use href="#snow-arm"/>
+      <use href="#snow-arm" transform="rotate(60 12 12)"/>
+      <use href="#snow-arm" transform="rotate(120 12 12)"/>
+    </g>
+    <g id="snow-star" stroke="currentColor" stroke-linecap="round">
+      <path d="M4 4l16 16M20 4L4 20" stroke-width="2"/>
+      <path d="M12 4v0M12 20v0M4 12v0M20 12v0" stroke-width="4"/>
+    </g>
+    <circle id="snow-dot" cx="12" cy="12" r="3" fill="currentColor"/>
+  </defs>
+</svg>
+<div id="blog-snow" aria-hidden="true" inert hidden></div>
+<button type="button" id="snow-toggle" aria-label="飘雪" hidden>
+  <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+    <use href="#snow-crystal"/>
+    <path d="M2 2l20 20" stroke="currentColor" stroke-width="2"/>
+  </svg>
+</button>
+<script>
+(() => {
+  const layer = document.getElementById('blog-snow');
+  const button = document.getElementById('snow-toggle');
+  const key = 'itsukazuki-snow';
+  const shapes = ['crystal', 'star', 'dot', 'crystal', 'dot'];
+  const ns = 'http://www.w3.org/2000/svg';
+
+  // 只创建一次。负延迟让刚打开页面时，雪花就散落在不同高度。
+  for (let i = 0; i < 18; i++) {
+    const flake = document.createElementNS(ns, 'svg');
+    const use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', '#snow-' + shapes[i % shapes.length]);
+    flake.append(use);
+    const size = 12 + Math.random() * 10;
+    flake.setAttribute('viewBox', '0 0 24 24');
+    flake.setAttribute('width', size);
+    flake.setAttribute('height', size);
+    flake.style.left = ((i * 38.2 + 3 + Math.random() * 3) % 100) + '%';
+    flake.style.opacity = 0.22 + Math.random() * 0.25;
+    const fall = 12 + Math.random() * 7;
+    flake.style.setProperty('--fall', fall + 's');
+    flake.style.setProperty('--sway', (3 + Math.random() * 3) + 's');
+    flake.style.setProperty('--delay', (-Math.random() * fall) + 's');
+    layer.append(flake);
+  }
+
+  function setSnow(on) {
+    layer.hidden = !on;
+    button.setAttribute('aria-pressed', String(on));
+    button.title = on ? '关闭飘雪' : '开启飘雪';
+  }
+
+  document.getElementById('blog-stats').append(button);
+  button.hidden = false;
+  let enabled = true;
+  try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
+  setSnow(enabled);
+  button.addEventListener('click', () => {
+    setSnow(layer.hidden);
+    try { localStorage.setItem(key, layer.hidden ? 'off' : 'on'); } catch {}
+  });
+})();
+</script>
+{{- end -}}
