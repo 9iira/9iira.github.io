@@ -29,7 +29,7 @@ comments: false
 
 ## 2026-12-08
 
-- 将博客的 Stack 主题更新到 4.0.4。
+- 将博客的 Stack 主题更新至 4.0.4。
 
 ## 2026-11-11
 
@@ -56,6 +56,9 @@ comments: false
 - 重做了 [Archives](/archives/)。
 - 正文顶部加了阅读进度条。
 - 留言区从 Disqus 换到 Waline。
+
+> [!NOTE] FreeTalk
+> 感谢羊羊和鸦对于本博客留言区搭建的大力支持。
 
 
 ## 2026-11-05
