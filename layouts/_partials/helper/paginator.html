@@ -1,0 +1,18 @@
+{{- $result := slice -}}
+{{- if or .IsHome (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+    {{- $pages := partial "helper/pages.html" . -}}
+    {{- if .IsHome -}}
+        {{- /* 页头和首页共用这个分页器，先排好全部作品再分页。 */ -}}
+        {{- $entries := slice -}}
+        {{- range $pages -}}
+            {{- $updated := partial "story/updated" . -}}
+            {{- $entries = $entries | append (dict "page" . "updated" $updated.Unix) -}}
+        {{- end -}}
+        {{- $pages = first 0 $pages -}}
+        {{- range sort $entries "updated" "desc" -}}
+            {{- $pages = $pages | append .page -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $result = .Paginate $pages -}}
+{{- end -}}
+{{- return $result -}}

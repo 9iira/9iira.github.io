@@ -1,0 +1,11 @@
+{{- /* 章节顺序由 weight 决定，最近更新则看作品和各章的实际时间。 */ -}}
+{{- $updated := .Date -}}
+{{- range (partial "story/chapters" . | append .) -}}
+    {{- if .Date.After $updated -}}
+        {{- $updated = .Date -}}
+    {{- end -}}
+    {{- if .Lastmod.After $updated -}}
+        {{- $updated = .Lastmod -}}
+    {{- end -}}
+{{- end -}}
+{{- return $updated -}}

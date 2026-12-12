@@ -40,6 +40,7 @@
   </div>
 {{ end }}
     
+    {{ $isWork := or (eq $Page.Section "post") (eq $Page.Layout "chapter") }}
     {{ $showReadingTime := $Page.Params.readingTime | default ($Page.Site.Params.article.readingTime) }}
     {{ $showDate := not $Page.Date.IsZero }}
     {{ $showTime := or $showDate $showReadingTime }}
@@ -51,21 +52,25 @@
         {{ if $showTime }}
             <div class="inline-meta">
                 {{ if $showDate }}
-                    {{ partial "helper/icon" "date" }}
-                    <time class="article-time--published" datetime='{{ $Page.Date.Format "2006-01-02T15:04:05Z07:00" }}'>
-                        {{- $Page.Date | time.Format $Page.Site.Params.dateFormat.published -}}
-                    </time>
+                    {{ if $isWork }}
+                        {{ partial "article/components/dates" $Page }}
+                    {{ else }}
+                        {{ partial "helper/icon" "date" }}
+                        <time class="article-time--published" datetime="{{ $Page.Date.Format "2006-01-02" }}">
+                            {{- $Page.Date.Format $Page.Site.Params.dateFormat.published -}}
+                        </time>
+                    {{ end }}
                 {{ end }}
 
-              {{ if or (eq $Page.Section "post") (eq $Page.Layout "chapter") }}
-                  <span>{{ lang.FormatNumber 0 (partial "story/word-count" $Page) }} 字</span>
-              {{ end }}
+                {{ if $isWork }}
+                    <span class="article-word-count">WORDS: {{ lang.FormatNumber 0 (partial "story/word-count" $Page) }}</span>
+                {{ end }}
 
                 {{ if and $showReadingTime (not $Page.Params.chapter_section) }}
-                    {{ partial "helper/icon" "clock" }}
-                    <time class="article-time--reading">
-                        {{ T "article.readingTime" $Page.ReadingTime }}
-                    </time>
+                    {{ with T "article.readingTime" $Page.ReadingTime }}
+                        {{ partial "helper/icon" "clock" }}
+                        <time class="article-time--reading">{{ . }}</time>
+                    {{ end }}
                 {{ end }}
             </div>
         {{ end }}

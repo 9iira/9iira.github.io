@@ -281,6 +281,23 @@ main.main > footer.site-footer {
   }
 }
 
+/* 小屏幕可以换行，标签和对应的日期、字数保持在一起。 */
+.article-meta .article-time--published:has(+ .article-time--updated),
+.article-meta .article-time--updated,
+.article-meta .article-word-count {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.article-meta .article-time--updated {
+  color: var(--accent-color);
+}
+
+/* 标题下已显示更新时间，省去 Stack 在文末重复显示的 lastmod。 */
+.main-article:has(.article-time--updated) .article-lastmod {
+  display: none;
+}
+
 /* 评论里的表情尺寸 */
 #waline .wl-content .vemoji,
 #waline .wl-content .wl-emoji {
