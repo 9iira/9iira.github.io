@@ -108,3 +108,29 @@
 {{ end }}
 
 {{ partial "input-hints.html" . }}
+
+<button id="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20V4m-7 7 7-7 7 7"/>
+  </svg>
+</button>
+<script>
+(() => {
+  const button = document.getElementById("back-to-top");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function updateVisibility() {
+    const hide = window.scrollY < 300;
+    if (button.hidden !== hide) button.hidden = hide;
+  }
+
+  button.addEventListener("click", () => {
+    document.querySelector(".site-name a")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+  });
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  window.addEventListener("pageshow", updateVisibility);
+  updateVisibility();
+})();
+</script>
