@@ -35,7 +35,7 @@ SortBy              = "default"
     homepage = [
         { type = "search" },
         { type = "note" },
-        { type = "archives", params = { limit = 5 } },
+       # { type = "archives", params = { limit = 5 } },
         { type = "categories", params = { limit = 10 } },
         { type = "tag-cloud", params = { limit = 10 } },
     ]
