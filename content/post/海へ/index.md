@@ -1,13 +1,15 @@
 ---
 title: "海へ"
 slug: go-to-the-sea
-description: "简介……"
+description: "没头没脑的一点oc流水账小故事"
 date: 2025-12-25T20:00:00+01:00
 draft: false
 categories:
   - 原创
   - General Audience
 comments: true
+author_note: |
+  本来是作为小夜的生贺的但是勉强滑铲圣诞成功，至少也算成功！
 ---
 
 【睡了吗？】
