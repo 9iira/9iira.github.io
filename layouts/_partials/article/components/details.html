@@ -23,7 +23,10 @@
     
         {{ with $Page.Params.description }}
         <h3 class="article-subtitle">
-            {{ . }}
+            {{- range $i, $line := split (trim (string .) "\r\n") "\n" -}}
+                {{- if $i }}<br>{{ end -}}
+                {{- $line -}}
+            {{- end -}}
         </h3>
         {{ end }}
     </div>
