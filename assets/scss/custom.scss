@@ -52,6 +52,25 @@
     0 2px 6px rgba(70, 60, 45, 0.04);
 }
 
+/* 作品列表的卡片简介 */
+.article-list .article-subtitle {
+  font-size: 1.5rem;
+}
+
+/* 只调整展开后的 Notes 内容，保留折叠标题的样式 */
+.author-note > .article-content {
+  font-size: 1.4rem;
+  color: var(--card-text-color-secondary);
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 /* 鼠标选择颜色 */
 ::selection {
   background-color: #34495E;
