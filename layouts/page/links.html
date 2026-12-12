@@ -1,0 +1,27 @@
+{{ define "body-class" }}article-page{{ end }}
+
+{{ define "main" }}
+  <style>
+    .friends-intro .article-content { padding: var(--card-padding, 30px); }
+    .friends-intro .friends-title { font-size: 1.5em; margin-block: 0 .83em; }
+    .friends-intro .article-content > :last-child { margin-bottom: 0; }
+  </style>
+
+  <article class="main-article friends-intro">
+    <div class="article-content">
+      <h1 class="friends-title">{{ .Title }}</h1>
+      {{ .Content }}
+    </div>
+  </article>
+
+  {{ if .Params.links }}
+    {{ partial "article/components/links" . }}
+  {{ end }}
+  {{ if not (eq .Params.comments false) }}
+    {{ partial "comments/include" . }}
+  {{ end }}
+
+  {{ partialCached "footer/footer" . }}
+  {{ partialCached "article/components/photoswipe" . }}
+  {{ partial "article/components/mermaid" . }}
+{{ end }}
