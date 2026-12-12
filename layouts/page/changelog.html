@@ -1,0 +1,167 @@
+{{ define "body-class" }}article-page{{ end }}
+
+{{ define "head" }}
+<style>
+  .changelog {
+    --rail: #536f8a;
+    --rail-line: rgba(52, 73, 94, .24);
+    --alert-note-color: var(--accent-color);
+    --alert-note-background: rgba(110, 145, 180, .08);
+    color: var(--accent-color);
+  }
+  [data-scheme="dark"] .changelog {
+    --rail: var(--accent-color);
+    --rail-line: rgba(183, 203, 224, .3);
+  }
+  .changelog > h1 { font-size: 2.8rem; margin: 0 0 .7em; }
+  .log-year + .log-year { margin-top: 2.4rem; }
+  .log-year > summary {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    width: fit-content;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .log-year > summary::-webkit-details-marker { display: none; }
+  .log-year > summary svg { width: 22px; height: 22px; }
+  .log-year[open] > summary svg { transform: rotate(90deg); }
+  .log-year > summary strong { font: 2.8rem Georgia, serif; }
+  .log-year > summary small { font-size: 1.4rem; color: var(--rail); }
+  .log-year > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .log-year > ol { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .log-entry {
+    --dot-y: 1.9rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: start;
+    scroll-margin-top: 2rem;
+  }
+  .log-entry:not(:last-child) { padding-bottom: 2.4rem; }
+  .log-entry::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 10px;
+    width: 1px;
+    background: var(--rail-line);
+  }
+  .log-entry:last-child::before { height: var(--dot-y); }
+  .log-date {
+    position: relative;
+    padding: calc(var(--dot-y) - 1rem) 0 0 3.5rem;
+    margin: 0;
+    font: 2rem/2rem Georgia, serif;
+  }
+  .log-date::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: calc(var(--dot-y) - 5.5px);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--rail);
+    box-shadow: 0 0 0 3px var(--body-background), 0 0 0 4.5px var(--rail);
+  }
+  .log-date time { display: flex; flex-direction: column; gap: .55rem; }
+  .log-month { font-size: 1.5rem; font-weight: bold; letter-spacing: .07em; }
+  .log-date small { color: var(--rail); font-size: 1.5rem; }
+  .changelog .log-entry .main-article { border-radius: 10px; }
+  .changelog .log-entry .article-content {
+    margin: 0;
+    padding-block: 1.25em;
+    overflow-wrap: anywhere;
+  }
+  .changelog .article-content > :first-child { margin-top: 0; }
+  .changelog .article-content > :last-child { margin-bottom: 0; }
+  .changelog .article-content > ul { padding-inline-start: 1.25em; list-style: disc; }
+  .changelog .article-content li { text-wrap: pretty; }
+  .changelog .article-content li::marker { color: var(--rail); }
+  .changelog .article-content > blockquote.alert-note {
+    width: auto;
+    margin: 1em 0 0;
+    padding: .8em 1.1em;
+    border: 1px solid rgba(110, 145, 180, .45);
+    border-radius: var(--card-border-radius);
+  }
+  .changelog .alert-note .alert-icon {
+    font-size: 0;
+    width: 2rem;
+    height: 2rem;
+    background: var(--accent-color);
+    mask: url('{{ (resources.Get "icons/messages.svg").RelPermalink }}') center / contain no-repeat;
+  }
+  .changelog .alert-body > :first-child { margin-top: .35em; }
+  @media (max-width: 600px) {
+    .log-year > ol { margin-top: 1.2rem; }
+    .log-entry { --dot-y: 1rem; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+    .log-date time { flex-direction: row; align-items: center; gap: .8rem; }
+    .log-entry .main-article { margin-left: 3.4rem; --card-padding: 1.5rem; }
+    .changelog .log-entry .article-content { padding-block: 1.5rem; }
+  }
+</style>
+{{ end }}
+
+{{ define "main" }}
+  {{/* 只用行首的二级标题分隔记录，正文和 Free Talk 仍由 Hugo 渲染。 */}}
+  {{ $sections := split (replaceRE "(?m)^##[ \\t]+" "\x00" .RawContent) "\x00" }}
+  {{ $entries := slice }}
+  {{ $years := slice }}
+  {{ range after 1 $sections }}
+    {{ $lines := split . "\n" }}
+    {{ $label := strings.TrimSpace (index $lines 0) }}
+    {{ $parsed := try (time.AsTime (substr $label 0 10)) }}
+    {{ if not $parsed.Err }}
+      {{ $year := $parsed.Value.Year }}
+      {{ $years = $years | append $year }}
+      {{ $entries = $entries | append (dict "year" $year "date" $parsed.Value "label" $label "body" (delimit (after 1 $lines) "\n")) }}
+    {{ end }}
+  {{ end }}
+
+  <article class="changelog">
+    <h1>{{ .Title }}</h1>
+    {{/* 日期写错时仍显示完整原文，避免漏掉记录或中断部署。 */}}
+    {{ if or (not $entries) (ne (len $entries) (sub (len $sections) 1)) }}
+      <div class="main-article"><div class="article-content">{{ .Content }}</div></div>
+    {{ else }}
+      {{ with strings.TrimSpace (replaceRE "(?s)<!--.*?-->" "" (index $sections 0)) }}
+        <div class="article-content">{{ $.RenderString (dict "display" "block") . }}</div>
+      {{ end }}
+      {{ $weekdays := slice "日" "月" "火" "水" "木" "金" "土" }}
+      {{ $anchors := newScratch }}
+      {{ range sort (uniq $years) "value" "desc" }}
+        {{ $items := where $entries "year" . }}
+        <details class="log-year" open>
+          <summary>
+            {{ partial "helper/icon" "chevron-right" }}
+            <strong>{{ . }}</strong>
+            <small>{{ len $items }} 条记录</small>
+          </summary>
+          <ol>
+            {{ range sort $items "label" "desc" }}
+              {{ $iso := .date.Format "2006-01-02" }}
+              {{ $id := anchorize .label }}
+              {{ $anchors.Add $id 1 }}
+              <li class="log-entry" id="{{ $id }}{{ if gt ($anchors.Get $id) 1 }}-{{ $anchors.Get $id }}{{ end }}">
+                <h2 class="log-date" aria-label="{{ .label }}">
+                  <time datetime="{{ $iso }}">
+                    <span class="log-month">{{ upper (.date.Format "Jan") }}</span>
+                    <span>{{ .date.Format "02" }}</span>
+                    <small lang="ja">{{ index $weekdays (int .date.Weekday) }}</small>
+                    {{ with strings.TrimSpace (strings.TrimPrefix $iso .label) }}<small>{{ . }}</small>{{ end }}
+                  </time>
+                </h2>
+                <div class="main-article">
+                  <div class="article-content">{{ $.RenderString (dict "display" "block") .body }}</div>
+                </div>
+              </li>
+            {{ end }}
+          </ol>
+        </details>
+      {{ end }}
+    {{ end }}
+  </article>
+  {{ partialCached "footer/footer" . }}
+{{ end }}
