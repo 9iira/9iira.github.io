@@ -2,7 +2,7 @@
 title: "夢の続きを知りたいのかい？"
 slug: dreamless
 description: "对坏狗相遇之前的事情进行了许多符合我xp的捏造"
-date: 2026-11-06T20:00:00+01:00
+date: 2026-09-04T20:00:00+01:00
 draft: false
 categories:
   - 同人
