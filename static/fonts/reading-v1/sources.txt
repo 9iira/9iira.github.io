@@ -4,4 +4,4 @@ Fontsource packages (5.3.2)
 https://registry.npmjs.org/@fontsource-variable/noto-serif-sc/-/noto-serif-sc-5.3.2.tgz
 https://registry.npmjs.org/@fontsource-variable/noto-serif-jp/-/noto-serif-jp-5.3.2.tgz
 The WOFF2 files are unmodified. Stylesheets combine the two Fontsource styles and add a kana-only CSS family referencing the same JP files.
-Yu Mincho is used by local name only. No Yu Mincho font is included.
+Japanese titles and text use the bundled Noto Serif JP web fonts.
