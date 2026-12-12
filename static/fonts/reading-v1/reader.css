@@ -1,0 +1,26 @@
+/* 本地的游明朝用于夹在中文里的假名。没有时，按字符加载网页日文字体。 */
+@font-face {
+  font-family: "Yu Kana";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("YuMincho-Regular"), local("Yu Mincho Regular"), local("游明朝 Regular"), local("YuMincho");
+  unicode-range: U+3040-30FF, U+31F0-31FF, U+FF66-FF9F;
+}
+
+/* 只作用于作品和章节正文。要调字号，改下面的 1.6rem 即可。 */
+article.main-article > .article-header ~ .article-content {
+  --article-font-size: 1.6rem;
+  --article-line-height: 1.85;
+  --article-font-family: "Yu Kana", "Web Kana", "Noto Serif SC", "Noto Serif SC Variable", "Noto Serif JP Variable", "Songti SC", serif;
+  --reading-ja: "Yu Mincho", "游明朝", "YuMincho", "Noto Serif JP Variable", "Noto Serif SC Variable", "Hiragino Mincho ProN", serif;
+  font-family: var(--article-font-family);
+  font-size: var(--article-font-size);
+  line-height: var(--article-line-height);
+}
+
+/* 整句日语（包括共用汉字）可在 Markdown 里用 <span lang="ja">…</span> 标注。 */
+article.main-article > .article-header ~ .article-content:lang(ja),
+article.main-article > .article-header ~ .article-content [lang|="ja"] {
+  font-family: var(--reading-ja);
+}

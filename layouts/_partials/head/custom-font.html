@@ -1,0 +1,9 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+{{- if and .IsPage (in (slice "post" "chapters") .Section) }}
+<link rel="stylesheet" href="{{ "fonts/reading-v1/fonts.css" | relURL }}">
+<link rel="stylesheet" href="{{ "fonts/reading-v1/reader.css" | relURL }}">
+{{- end }}

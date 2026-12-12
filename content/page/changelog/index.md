@@ -23,6 +23,8 @@ comments: false
 - 统一[Friends](/friends/) 和 [About](/about/) 的卡片。
 - 修改文章卡片色调。
 - 侧边栏新增 Log。
+- 增加返回顶部功能。
+- 修改了正文及标题字体（中日英）。
 
 > [!NOTE] FreeTalk
 > 抄了鸦的时间轴设计。
@@ -40,7 +42,6 @@ comments: false
 - 修改一批作品和章节的网址。
 - 搜索框增加提示语。
 - 加入 Azukisan、Blobcat 和 Blobcatpond 三套表情。
-- 发布博客时，下载 Dart Sass 遇到超时会自动重试。
 
 ## 2026-11-07
 
