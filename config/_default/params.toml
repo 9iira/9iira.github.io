@@ -33,7 +33,7 @@ SortBy              = "default"
 
 [widgets]
     homepage = [
-        { type = "search" },
+       # { type = "search" },
         { type = "note" },
        # { type = "archives", params = { limit = 5 } },
         { type = "categories", params = { limit = 10 } },
