@@ -7,9 +7,9 @@ date: 2020-12-28
 draft: false
 categories:
   - 同人
-  - "General Audience"
+  - General Audience
 tags:
-  - "绿蓝"
+  - 绿蓝
 comments: true
 ---
 

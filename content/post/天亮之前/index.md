@@ -7,9 +7,9 @@ date: 2022-09-20
 draft: false
 categories:
   - 同人
-  - "Mature"
+  - Explicit
 tags:
-  - "光公"
+  - 光公
 comments: true
 ---
 

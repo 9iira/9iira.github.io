@@ -11,8 +11,8 @@ chapter_section: "/chapters/似花瓣献枝"
 work_status: 坑
 categories:
   - 同人
-  - "Mature"
+  - Explicit
 tags:
-  - "伞修"
+  - 伞修
 comments: true
 ---

@@ -8,9 +8,9 @@ date: 2020-12-28
 draft: false
 categories:
   - 同人
-  - "General Audience"
+  - General Audience
 tags:
-  - "绿蓝"
+  - 绿蓝
 comments: true
 author_note: |-
   本来有后续的，但是发现以前的自己没有写完，那么就没有后续了，欸嘿。  

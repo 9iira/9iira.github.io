@@ -9,9 +9,9 @@ date: 2021-06-23
 draft: false
 categories:
   - 同人
-  - "Mature"
+  - Explicit
 tags:
-  - "姜名杰x梅当淳"
+  - 姜名杰x梅当淳
 comments: true
 ---
 

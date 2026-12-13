@@ -8,9 +8,9 @@ date: 2020-12-28
 draft: false
 categories:
   - 同人
-  - "Mature"
+  - Explicit
 tags:
-  - "绿蓝"
+  - 绿蓝
 comments: true
 author_note: |-
   写了一个“明明是死对头但还是充满了占有欲”的故事。  

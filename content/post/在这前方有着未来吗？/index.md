@@ -7,9 +7,9 @@ date: 2021-06-30
 draft: false
 categories:
   - 同人
-  - "Mature"
+  - Explicit
 tags:
-  - "普拉克x黑菲妮"
+  - 普拉克x黑菲妮
 comments: true
 ---
 

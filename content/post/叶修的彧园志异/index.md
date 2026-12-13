@@ -14,9 +14,9 @@ chapter_section: "/chapters/叶修的彧园志异"
 work_status: 坑
 categories:
   - 同人
-  - "General Audience"
+  - General Audience
 tags:
-  - "伞修"
+  - 伞修
 comments: true
 ---
 

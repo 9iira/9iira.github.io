@@ -8,9 +8,9 @@ date: 2020-12-28
 draft: false
 categories:
   - 同人
-  - "Mature"
+  - Explicit
 tags:
-  - "绿蓝"
+  - 绿蓝
 comments: true
 author_note: |-
   虽然是纯车，但是有大概设定：年下，小绿比小蓝大概小5岁，濒临灭绝的年幼正太吸血鬼被人类中学生捡回去养大的故事。  

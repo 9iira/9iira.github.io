@@ -8,9 +8,9 @@ date: 2020-12-28
 draft: false
 categories:
   - 同人
-  - "Mature"
+  - Explicit
 tags:
-  - "绿蓝"
+  - 绿蓝
 comments: true
 ---
 

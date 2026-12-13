@@ -8,9 +8,9 @@ chapter_section: "/chapters/可换装娃娃也是可以穿女仆装的吧？"
 work_status: 已完结
 categories:
   - 同人
-  - "General Audience"
+  - General Audience
 tags:
-  - "解周"
+  - 解周
 comments: false
 ---
 
