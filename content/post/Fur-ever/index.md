@@ -2,7 +2,7 @@
 title: "Fur-ever"
 title_lang: en
 slug: Fur-ever
-description: "简介"
+description: "突然长出猫耳了，怎么回事呢？"
 date: 2024-09-05T00:00:00+01:00
 draft: false
 layout: story
@@ -16,4 +16,3 @@ tags:
 comments: true
 ---
 
-说明，阅读提示，前言

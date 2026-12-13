@@ -2,7 +2,9 @@
 title: "Blue Moon"
 title_lang: en
 slug: blue-moon
-description: "啊简介"
+description: |-
+ 闪耀着银色光辉的明月照亮了你的眼眸  
+ 1.2主线任务结束后的妄想
 date: 2023-08-24T00:00:00+01:00
 draft: false
 layout: story
@@ -16,4 +18,4 @@ tags:
 comments: true
 ---
 
-前言前言
+趁着1.3还没更新赶紧造谣一波

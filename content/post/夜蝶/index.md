@@ -1,7 +1,9 @@
 ---
 title: "夜蝶"
 slug: night-butterfly
-description: "简介，简介"
+description: |-
+  大概是发生在卡芙卡任务之后的故事  
+  有少量星三月七提及
 date: 2024-07-26T20:00:00+01:00
 draft: false
 categories:
@@ -10,6 +12,11 @@ categories:
 tags:
   - 星芙
 comments: true
+author_note: |
+  这是我本来想当作情人节贺文写出来的东西，没想到拖得太久，现在才写完（……  
+  就当作提前过七夕了吧（？  
+  单方面写得很爽，如果是和作者一样混沌的人应该也会看得很爽  
+  好久没有写r18了，有点手生了
 ---
 
 【我在这里。<pos.>】

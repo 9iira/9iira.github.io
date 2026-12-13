@@ -1,7 +1,7 @@
 ---
 title: "2049"
 slug: 2049
-description: "简介!!!"
+description: "当红偶像彦卿x影帝景元，现代架空背景"
 date: 2023-08-12T00:00:00+01:00
 draft: false
 layout: story
@@ -15,4 +15,5 @@ tags:
 comments: true
 ---
 
-说明，阅读提示，前言
+真的是彦景！
+在作者的“好想看景元宠彦卿”的怨念下诞生的作品，没有大纲，想到哪里写到哪里（
