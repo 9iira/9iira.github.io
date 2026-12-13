@@ -1,6 +1,6 @@
 ---
 title: "定风波"
-slug: ao3-59684062
+slug: dingfengbo
 description: |-
   夜雨如弦不作声，江湖路远梦难平。
   刀影风霜携手渡，残月，何惧浮云遮半城。
@@ -16,7 +16,7 @@ categories:
   - "General Audience"
 tags:
   - "伞修"
-comments: false
+comments: true
 ---
 
 架空历史武侠背景  

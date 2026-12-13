@@ -10,14 +10,14 @@ description: |-
 date: 2025-08-28
 draft: false
 layout: story
-chapter_section: "/chapters/yu"
+chapter_section: "/chapters/叶修的彧园志异"
 work_status: 坑
 categories:
   - 同人
   - "General Audience"
 tags:
   - "伞修"
-comments: falsetrue
+comments: true
 ---
 
 沉迷界园时写下的东西，想着随便写写，结果写到了七夕（……  
