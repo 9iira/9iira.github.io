@@ -29,6 +29,15 @@
   font-family: "Fraunces", var(--reading-zh);
 }
 
+/* description_lang 单独设置简介字体，保留卡片的字号和颜色。 */
+.article-subtitle[lang|="ja"] {
+  font-family: var(--reading-ja);
+}
+
+.article-subtitle[lang|="en"] {
+  font-family: var(--reading-en);
+}
+
 /* body_lang 控制正文，局部的 lang 标记可以单独切换字体。 */
 article.main-article > .article-header ~ .article-content {
   --article-font-size: 1.6rem;

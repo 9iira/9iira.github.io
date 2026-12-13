@@ -22,7 +22,7 @@
         </h2>
     
         {{ with $Page.Params.description }}
-        <h3 class="article-subtitle">
+        <h3 class="article-subtitle"{{ with $Page.Params.description_lang }} lang="{{ . }}"{{ end }}>
             {{- range $i, $line := split (trim (string .) "\r\n") "\n" -}}
                 {{- if $i }}<br>{{ end -}}
                 {{- $line -}}

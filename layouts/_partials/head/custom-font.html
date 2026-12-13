@@ -5,7 +5,11 @@
 
 {{- $readingPage := and .IsPage (in (slice "post" "chapters") .Section) -}}
 {{- $titleList := or .IsHome (eq .Layout "archives") (eq .Kind "term") (and .IsSection (eq .Section "post")) -}}
-{{- if or $readingPage (and $titleList (where .Site.RegularPages "Params.title_lang" "ne" nil)) }}
+{{- $needsListFonts := and $titleList (or
+    (where .Site.RegularPages "Params.title_lang" "ne" nil)
+    (where .Site.RegularPages "Params.description_lang" "ne" nil)
+) -}}
+{{- if or $readingPage $needsListFonts }}
 <link rel="stylesheet" href="{{ "fonts/reading-v1/fonts.css" | relURL }}">
 <link rel="stylesheet" href="{{ "fonts/reading-v1/reader.css" | relURL }}">
 {{- end }}

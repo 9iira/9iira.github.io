@@ -2,6 +2,7 @@
 title: "宛如流星一般"
 slug: like-a-shooting-star
 description: "掴みかけた淡い情も転げ落ちていく。"
+description_lang: ja
 date: 2026-06-15T00:00:00+01:00
 draft: false
 layout: story
