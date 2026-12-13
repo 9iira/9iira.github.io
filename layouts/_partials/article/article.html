@@ -1,6 +1,10 @@
-<article class="{{ if .Params.image }}has-image {{ end }}main-article">
+{{- $split := and (in (slice "post" "chapters") .Section) (ne (trim .Content " \t\r\n") "") -}}
+<article class="{{ if .Params.image }}has-image {{ end }}{{ if $split }}work-cards{{ else }}main-article{{ end }}">
+    {{ if $split }}<div class="main-article work-info">{{ end }}
     {{ partial "article/components/header" (dict "Page" . "IsList" false) }}
+    {{ if $split }}</div>{{ end }}
 
+    {{ if $split }}<div class="main-article work-body">{{ end }}
     {{ if .Scratch.Get "TOCEnabled" }}
     <aside class="article-toc">
         <details>
@@ -20,6 +24,7 @@
     {{ partial "article/components/content" . }}
 
     {{ partial "article/components/footer" . }}
+    {{ if $split }}</div>{{ end }}
 
     {{ if or .Params.math .Site.Params.article.math }}
         {{ partialCached "article/components/math.html" . }}

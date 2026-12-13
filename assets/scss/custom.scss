@@ -52,6 +52,17 @@
     0 2px 6px rgba(70, 60, 45, 0.04);
 }
 
+/* 作品内页的两张卡片沿用主题的纸色、圆角和积雪。 */
+.work-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--card-padding);
+}
+
+.article-page .work-info .article-header .article-details {
+  padding-bottom: var(--card-padding);
+}
+
 /* 作品卡片和内页共用的简介 */
 .article-title-wrapper .article-subtitle {
   font-size: 1.5rem;
@@ -316,7 +327,7 @@ main.main > footer.site-footer {
 }
 
 /* 标题下已显示更新时间，省去 Stack 在文末重复显示的 lastmod。 */
-.main-article:has(.article-time--updated) .article-lastmod {
+:is(.main-article, .work-cards):has(.article-time--updated) .article-lastmod {
   display: none;
 }
 

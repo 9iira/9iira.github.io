@@ -39,6 +39,7 @@
 }
 
 /* body_lang 控制正文，局部的 lang 标记可以单独切换字体。 */
+.work-body > .article-content,
 article.main-article > .article-header ~ .article-content {
   --article-font-size: 1.6rem;
   --article-line-height: 1.85;
@@ -48,16 +49,18 @@ article.main-article > .article-header ~ .article-content {
   line-height: var(--article-line-height);
 }
 
+.work-body > .article-content[lang|="ja"],
 article.main-article > .article-header ~ .article-content[lang|="ja"],
-article.main-article > .article-content [lang|="ja"] {
+.main-article > .article-content [lang|="ja"] {
   font-family: var(--reading-ja);
 }
 
+.work-body > .article-content[lang|="en"],
 article.main-article > .article-header ~ .article-content[lang|="en"],
-article.main-article > .article-content [lang|="en"] {
+.main-article > .article-content [lang|="en"] {
   font-family: var(--reading-en);
 }
 
-article.main-article > .article-content [lang|="zh"] {
+.main-article > .article-content [lang|="zh"] {
   font-family: var(--reading-zh);
 }
