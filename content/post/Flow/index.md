@@ -125,9 +125,3 @@ author_note: |
 
 “晚安。”
 
-{{< afterword-divider >}}
-
-<details>  
-<summary>一些作者碎碎念</summary>  
-这里有个小段子但是我不记得具体是什么了等待ao3复活
-</details>
