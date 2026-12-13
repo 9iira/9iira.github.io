@@ -1,6 +1,20 @@
 {{/* 把 true 改为 false 即可全站关闭飘雪。 */}}
 {{- $enabled := true -}}
 {{- if $enabled -}}
+{{- $snowCap := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 22" preserveAspectRatio="none">
+  <linearGradient id="ice" x2="0" y2="1">
+    <stop stop-color="#fff"/>
+    <stop offset=".55" stop-color="#f9fdff"/>
+    <stop offset=".84" stop-color="#e4f0fb"/>
+    <stop offset="1" stop-color="#c1d4e5"/>
+  </linearGradient>
+  <g fill="url(#ice)" opacity=".9">
+    <path d="M3 16Q4 10 18 10Q25 6 45 7C63 2 82 2 96 5Q114 4 120 7C142 6 149 10 174 10Q186 7 205 9C241 8 247 12 278 12Q301 9 315 12Q329 11 333 14C324 17 300 14 279 16Q248 18 225 16C210 16 179 15 163 17Q144 20 133 17Q122 14 100 17Q84 16 77 19Q71 22 64 18C47 15 21 17 14 17Q2 22 3 16Z"/>
+    <path d="M366 14Q372 11 381 12Q405 7 422 11Q447 11 448 14Q445 17 414 16C391 18 366 16 366 14Z"/>
+    <path d="M489 14C501 11 523 13 538 10Q549 7 560 9Q575 5 596 8Q618 4 641 8Q663 7 671 12Q680 14 675 19C659 15 639 18 630 16Q608 15 598 18Q591 21 581 17C559 15 529 17 523 16Q495 17 489 14Z"/>
+  </g>
+</svg>` -}}
+{{- $snowCapReverse := replace $snowCap "<g " `<g transform="translate(680 0) scale(-1 1)" ` -}}
 <style>
   #blog-snow {
     position: fixed;
@@ -29,23 +43,36 @@
     from { transform: translateX(-14px) rotate(-25deg); }
     to   { transform: translateX(14px) rotate(35deg); }
   }
-  #snow-toggle {
-    vertical-align: middle;
-    margin-inline-start: .4em;
-    padding: 4px;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-  }
-  #snow-toggle svg { display: block; }
-  #snow-toggle:hover { color: var(--accent-color); }
-  #snow-toggle[aria-pressed="true"] path { display: none; }
   @media (max-width: 700px) {
     #blog-snow svg:nth-child(n+9) { display: none; }
   }
-  @media (prefers-reduced-motion: reduce), print {
-    #blog-snow, #snow-toggle { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    #blog-snow { z-index: -1; }
+    #blog-snow svg { animation-play-state: paused; }
+  }
+  /* 让雪沿伸出卡片，保留原本的圆角和封面裁切。 */
+  @media screen {
+    :is(.article-list > article, .main-article, .article-list--compact, .home-note) {
+      border-image: {{ printf "url(data:image/svg+xml;base64,%s)" (encoding.Base64Encode $snowCap) | safeCSS }}
+                    100% 0 0 / 22px 0 0 / 14px 0 0 stretch;
+    }
+    :is(.article-list, .about-cards) > article:nth-child(even), .widget.home-note {
+      border-image-source: {{ printf "url(data:image/svg+xml;base64,%s)" (encoding.Base64Encode $snowCapReverse) | safeCSS }};
+      border-image-width: 17px 0 0;
+      border-image-outset: 11px 0 0;
+    }
+  }
+  #snow-ground {
+    --snow-depth: clamp(18px, 2.6vw, 36px);
+    display: block;
+    width: 100%;
+    height: var(--snow-depth);
+    margin-top: calc(-1 * var(--snow-depth));
+    pointer-events: none;
+  }
+  :root[data-scheme="dark"] #snow-ground { opacity: .82; }
+  @media print {
+    #blog-snow, #snow-ground { display: none; }
   }
 </style>
 
@@ -64,18 +91,15 @@
     <circle id="snow-dot" cx="12" cy="12" r="3" fill="currentColor"/>
   </defs>
 </svg>
-<div id="blog-snow" aria-hidden="true" inert hidden></div>
-<button type="button" id="snow-toggle" aria-label="飘雪" hidden>
-  <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-    <use href="#snow-crystal"/>
-    <path d="M2 2l20 20" stroke="currentColor" stroke-width="2"/>
-  </svg>
-</button>
+<div id="blog-snow" aria-hidden="true" inert></div>
+{{/* 积雪在整页最下方，跟随页脚滚动。 */}}
+<svg id="snow-ground" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#f3faff" fill-opacity=".72" d="M0 10Q52 0 91 8C172 5 171 23 244 18S327 7 414 20S498 21 578 20S660 30 772 22S864 16 934 19S1061 24 1112 16S1213 8 1276 15Q1368 0 1440 7V36H0Z"/>
+  <path fill="#fcfeff" d="M0 7C100 8 134 30 227 24Q255 25 273 22C364 11 376 26 480 25Q526 20 567 25C645 34 699 21 777 26S918 27 998 22Q1043 19 1073 23C1132 30 1190 16 1237 19S1309 25 1371 13Q1406 7 1440 11V36H0Z"/>
+</svg>
 <script>
 (() => {
   const layer = document.getElementById('blog-snow');
-  const button = document.getElementById('snow-toggle');
-  const key = 'itsukazuki-snow';
   const shapes = ['crystal', 'star', 'dot', 'crystal', 'dot'];
   const ns = 'http://www.w3.org/2000/svg';
 
@@ -97,22 +121,6 @@
     flake.style.setProperty('--delay', (-Math.random() * fall) + 's');
     layer.append(flake);
   }
-
-  function setSnow(on) {
-    layer.hidden = !on;
-    button.setAttribute('aria-pressed', String(on));
-    button.title = on ? '关闭飘雪' : '开启飘雪';
-  }
-
-  document.getElementById('blog-stats').append(button);
-  button.hidden = false;
-  let enabled = true;
-  try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
-  setSnow(enabled);
-  button.addEventListener('click', () => {
-    setSnow(layer.hidden);
-    try { localStorage.setItem(key, layer.hidden ? 'off' : 'on'); } catch {}
-  });
 })();
 </script>
 {{- end -}}
