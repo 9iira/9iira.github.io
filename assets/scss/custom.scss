@@ -322,10 +322,6 @@ main.main > footer.site-footer {
   white-space: nowrap;
 }
 
-.article-meta .article-time--updated {
-  color: var(--accent-color);
-}
-
 /* 标题下已显示更新时间，省去 Stack 在文末重复显示的 lastmod。 */
 :is(.main-article, .work-cards):has(.article-time--updated) .article-lastmod {
   display: none;
