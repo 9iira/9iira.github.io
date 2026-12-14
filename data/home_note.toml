@@ -2,5 +2,5 @@ title = "Note"
 
 # 修改下面三引号之间的文字，可以使用 Markdown。空一行就是新段落。
 content = '''
-遇到bug欢迎在提问箱反馈
+遇到bug欢迎在[提问箱](https://wavebox.me/wave/cshvuzs62k3qw5lj/)反馈
 '''
