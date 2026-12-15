@@ -1,0 +1,8 @@
+{{/* 优先采用手写的 title_lang。未标注时，只给含汉字且不含假名的作品名和章名加上中文标记。 */}}
+{{- $lang := .Params.title_lang | default "" -}}
+{{- if and (not $lang) .IsPage (in (slice "post" "chapters") .Section) -}}
+    {{- if and (findRE `\p{Han}` .Title 1) (not (findRE `[\p{Hiragana}\p{Katakana}]` .Title 1)) -}}
+        {{- $lang = "zh" -}}
+    {{- end -}}
+{{- end -}}
+{{- return $lang -}}

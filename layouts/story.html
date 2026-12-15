@@ -9,7 +9,8 @@
   {{ with $chapters }}
     <ol class="story-chapter-list">
     {{ range . }}
-      <li><a href="{{ .RelPermalink }}"{{ with .Params.title_lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</a><small>{{ lang.FormatNumber 0 .WordCount }} 字{{ if not .Date.IsZero }} · {{ .Date | time.Format "2006-01-02" }}{{ end }}</small></li>
+      {{ $titleLang := partial "helper/title-lang" . }}
+      <li><a href="{{ .RelPermalink }}"{{ with $titleLang }} lang="{{ . }}"{{ end }}>{{ .Title }}</a><small>{{ lang.FormatNumber 0 .WordCount }} 字{{ if not .Date.IsZero }} · {{ .Date | time.Format "2006-01-02" }}{{ end }}</small></li>
     {{ end }}
     </ol>
   {{ else }}<p>章节准备中。</p>{{ end }}

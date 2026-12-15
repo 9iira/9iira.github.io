@@ -47,7 +47,8 @@
       <article>
         <a href="{{ .RelPermalink }}">
           <div class="article-details">
-            <h2 class="article-title"{{ with .Params.title_lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</h2>
+            {{ $titleLang := partial "helper/title-lang" . }}
+            <h2 class="article-title"{{ with $titleLang }} lang="{{ . }}"{{ end }}>{{ .Title }}</h2>
             <footer class="article-meta archive-post-meta">
               {{ if not .Date.IsZero }}
               {{ partial "article/components/dates" . }}

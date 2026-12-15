@@ -1,0 +1,259 @@
+/* LXGW WenKai Medium 1.522 · https://github.com/lxgw/LxgwWenKai · SIL OFL 1.1 (OFL.txt)
+   仅用于网页。汉字按码位分片，当前标题和常用标点放在末尾的优先子集。
+   新标题里的其他汉字会按需加载，无需为每篇文章重新制作字体。 */
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-3400.woff2") format("woff2");
+  unicode-range: U+3400-37FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-3800.woff2") format("woff2");
+  unicode-range: U+3800-3BFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-3c00.woff2") format("woff2");
+  unicode-range: U+3C00-3FFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-4000.woff2") format("woff2");
+  unicode-range: U+4000-43FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-4400.woff2") format("woff2");
+  unicode-range: U+4400-47FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-4800.woff2") format("woff2");
+  unicode-range: U+4800-4BFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-4c00.woff2") format("woff2");
+  unicode-range: U+4C00-4DBF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-4e00.woff2") format("woff2");
+  unicode-range: U+4E00-51FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-5200.woff2") format("woff2");
+  unicode-range: U+5200-55FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-5600.woff2") format("woff2");
+  unicode-range: U+5600-59FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-5a00.woff2") format("woff2");
+  unicode-range: U+5A00-5DFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-5e00.woff2") format("woff2");
+  unicode-range: U+5E00-61FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-6200.woff2") format("woff2");
+  unicode-range: U+6200-65FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-6600.woff2") format("woff2");
+  unicode-range: U+6600-69FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-6a00.woff2") format("woff2");
+  unicode-range: U+6A00-6DFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-6e00.woff2") format("woff2");
+  unicode-range: U+6E00-71FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-7200.woff2") format("woff2");
+  unicode-range: U+7200-75FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-7600.woff2") format("woff2");
+  unicode-range: U+7600-79FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-7a00.woff2") format("woff2");
+  unicode-range: U+7A00-7DFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-7e00.woff2") format("woff2");
+  unicode-range: U+7E00-81FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-8200.woff2") format("woff2");
+  unicode-range: U+8200-85FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-8600.woff2") format("woff2");
+  unicode-range: U+8600-89FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-8a00.woff2") format("woff2");
+  unicode-range: U+8A00-8DFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-8e00.woff2") format("woff2");
+  unicode-range: U+8E00-91FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-9200.woff2") format("woff2");
+  unicode-range: U+9200-95FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-9600.woff2") format("woff2");
+  unicode-range: U+9600-99FF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-9a00.woff2") format("woff2");
+  unicode-range: U+9A00-9DFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-9e00.woff2") format("woff2");
+  unicode-range: U+9E00-9FFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-f900.woff2") format("woff2");
+  unicode-range: U+F900-FAFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-20000.woff2") format("woff2");
+  unicode-range: U+20000-2FFFF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium-30000.woff2") format("woff2");
+  unicode-range: U+30000-323AF;
+}
+
+/* 同一字重下，浏览器优先匹配最后声明的字符范围。 */
+@font-face {
+  font-family: "LXGW WenKai";
+  font-weight: 500;
+  font-display: swap;
+  src: url("medium.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2025-2026, U+203B, U+2190, U+2192, U+3000-301F, U+4E00, U+4E03, U+4E07, U+4E09-4E0B, U+4E0D-4E0E, U+4E1C, U+4E2D, U+4E4B, U+4E5D, U+4E5F-4E60, U+4E8C, U+4E8E, U+4E94, U+4EAE, U+4EB2, U+4EBA, U+4EC6, U+4ED6, U+4EE5, U+4EEC, U+4F1A, U+4F1E, U+4F3C, U+4F50, U+4F5C, U+4F60, U+4FEE, U+5012, U+505A, U+5149, U+514B, U+5165, U+5168, U+516B-516D, U+5173, U+51AC, U+51FA, U+5206, U+521B, U+524D, U+5319, U+5341, U+5343, U+534A, U+5377, U+539F, U+53BB, U+53CB, U+53D1, U+53EF, U+53F6, U+540C-540E, U+5410-5411, U+5417, U+5427, U+5439, U+543B, U+5468, U+548C, U+54E6, U+559C, U+56DB, U+56ED, U+56FD, U+5728, U+5907, U+590F, U+5916, U+591C, U+5927, U+5929, U+5934, U+594F, U+5973, U+5979, U+597D, U+5982, U+59AE, U+59DC, U+5A03, U+5B66, U+5B87, U+5B8C, U+5B9A-5B9B, U+5BF9, U+5C0F, U+5C11, U+5C31, U+5C40, U+5C45, U+5C71, U+5E08, U+5E2E, U+5E74, U+5E76, U+5E8A, U+5F02, U+5F20, U+5F53, U+5F55, U+5F66-5F67, U+5F70-5F71, U+5FC3, U+5FD7, U+5FF5, U+6016, U+6050, U+60EF, U+6211, U+623F, U+626B, U+628A, U+62C9, U+62E5, U+6362, U+63D0, U+6587, U+65B0, U+65B9, U+65C5, U+65E5, U+65F6, U+660E, U+661F, U+6625, U+662F, U+666E-666F, U+66F4, U+6708-6709, U+671B, U+672A, U+672C, U+673A, U+6765, U+6770, U+679C-679D, U+6837, U+6885, U+68A6, U+69FD, U+6B22, U+6B63, U+6BD4, U+6C14, U+6CA1, U+6CE2, U+6D3B, U+6D41, U+6D4F, U+6D77, U+6DF3, U+6F2B, U+70B8, U+7231, U+7247, U+7269, U+732E, U+73ED, U+74E3, U+751F, U+7528, U+7535, U+753B, U+7559, U+756A, U+767D-767E, U+7684, U+76EE, U+76F8, U+770B, U+7720, U+7740, U+7834, U+79CB, U+7A7F, U+7AD9, U+7AE0, U+7B2C, U+7BB1, U+7BC7, U+7EBF, U+7EC8, U+7ED3, U+7ED9, U+7EFF, U+7F18, U+8001, U+8036, U+80FD, U+822C, U+8282, U+8299, U+82B1, U+83F2, U+84DD, U+8776, U+8865, U+88AB, U+88C5, U+897F, U+8981, U+89C1, U+89C8, U+89E3, U+8BB0, U+8D2D, U+8D77, U+8F66, U+8F70, U+8F83, U+8FC7, U+8FD9, U+91CC, U+94A5, U+94FE, U+95EE, U+95F4, U+9645, U+9664, U+96C6, U+96E8, U+96EA, U+96F6, U+96FE, U+975E, U+98CE, U+996D, U+9ED1, U+FF01-FF5F;
+}

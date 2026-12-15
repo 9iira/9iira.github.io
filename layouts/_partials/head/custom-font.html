@@ -13,3 +13,31 @@
 <link rel="stylesheet" href="{{ "fonts/reading-v1/fonts.css" | relURL }}">
 <link rel="stylesheet" href="{{ "fonts/reading-v1/reader.css" | relURL }}">
 {{- end }}
+
+<link rel="stylesheet" href="{{ "fonts/wenkai-v1/fonts.css" | relURL }}">
+<style>
+    {{/* 搜索结果由主题动态生成，没有 lang。用搜索索引里相同的作品链接匹配中文标题。 */}}
+    {{- if eq .Layout "search" }}
+        {{- range partial "helper/pages.html" .Site.Home }}
+            {{- if hasPrefix (lower (partial "helper/title-lang" .)) "zh" }}
+    .search-result--list a[href="{{ .RelPermalink }}"] .article-title,
+            {{- end }}
+        {{- end }}
+    {{- end }}
+    :is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="zh"],
+    #story-contents,
+    .about-cards .article-content > :is(h1, h2),
+    .friends-intro .friends-title,
+    .links .article-title,
+    .changelog > h1 {
+        font-family: "LXGW WenKai", var(--article-font-family);
+        font-weight: 500;
+    }
+    /* 中文章名被选中时，其他选项仍按各自的语言显示。 */
+    #chapter-select[lang|="zh"] option:not([lang|="zh"]) {
+        font-weight: normal;
+    }
+    #chapter-select[lang|="zh"] option:not([lang]) {
+        font-family: var(--base-font-family);
+    }
+</style>

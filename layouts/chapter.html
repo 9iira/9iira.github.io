@@ -12,10 +12,15 @@
 {{ end }}
 {{ if lt $position 0 }}{{ errorf "Chapter %s is not included in work %s. Check chapter_section." $current.Path .Path }}{{ end }}
 <nav class="story-panel chapter-navigation" aria-label="章节选择">
-  <a class="chapter-book-link" href="{{ .RelPermalink }}"><span{{ with .Params.title_lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</span> · 目录</a>
+  {{ $bookLang := partial "helper/title-lang" . }}
+  <a class="chapter-book-link" href="{{ .RelPermalink }}"><span{{ with $bookLang }} lang="{{ . }}"{{ end }}>{{ .Title }}</span> · 目录</a>
   <label for="chapter-select">章节</label>
-  <select id="chapter-select"{{ with $current.Params.title_lang }} lang="{{ . }}"{{ end }} onchange="if(this.value) window.location.assign(this.value)">
-    {{ range $chapters }}<option value="{{ .RelPermalink }}"{{ with .Params.title_lang }} lang="{{ . }}"{{ end }}{{ if eq .RelPermalink $current.RelPermalink }} selected{{ end }}>{{ .Title }}</option>{{ end }}
+  {{ $chapterLang := partial "helper/title-lang" $current }}
+  <select id="chapter-select"{{ with $chapterLang }} lang="{{ . }}"{{ end }} onchange="if(this.value) window.location.assign(this.value)">
+    {{ range $chapters }}
+      {{ $titleLang := partial "helper/title-lang" . }}
+      <option value="{{ .RelPermalink }}"{{ with $titleLang }} lang="{{ . }}"{{ end }}{{ if eq .RelPermalink $current.RelPermalink }} selected{{ end }}>{{ .Title }}</option>
+    {{ end }}
   </select>
 </nav>
 {{ partial "article/article" $current }}

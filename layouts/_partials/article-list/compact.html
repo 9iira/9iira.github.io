@@ -1,7 +1,8 @@
 <article>
     <a href="{{ .RelPermalink }}">
         <div class="article-details">
-            <h2 class="article-title"{{ with .Params.title_lang }} lang="{{ . }}"{{ end }}>
+            {{ $titleLang := partial "helper/title-lang" . }}
+            <h2 class="article-title"{{ with $titleLang }} lang="{{ . }}"{{ end }}>
                 {{- .Title -}}
             </h2>
             
