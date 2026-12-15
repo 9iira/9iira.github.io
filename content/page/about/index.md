@@ -42,6 +42,17 @@ comments: false
 
 请保持友好，以及不要转载。
 
+### 本站装修清单
+
+本博客是用 [Hugo](https://gohugo.io/) 搭搭建的，主题是 [Stack](https://github.com/CaiJimmy/hugo-theme-stack)。\
+由 [GitHub Actions](https://github.com/features/actions) 自动发布到 [GitHub Pages](https://pages.github.com/)。\
+留言和点心用的是 [Waline](https://waline.js.org/)。
+
+- 中文标题用[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)（Medium），正文用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC)。
+- 日文标题和正文都用 [Noto Serif JP](https://fonts.google.com/specimen/Noto+Serif+JP)。
+- 英文标题用 [Fraunces](https://fonts.google.com/specimen/Fraunces)，正文用 [Commissioner](https://fonts.google.com/specimen/Commissioner)。
+- 菜单和日期里的西文字体是 [Lato](https://fonts.google.com/specimen/Lato)。
+
 
 <!-- card -->
 
