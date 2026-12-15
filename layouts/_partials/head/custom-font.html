@@ -26,8 +26,7 @@
     {{- end }}
     :is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="zh"],
     #story-contents,
-    .about-cards .article-content > :is(h1, h2),
-    .friends-intro .friends-title,
+    :is(.about-cards, .friends-intro) .article-content > :is(h1, h2, h3, h4, h5, h6),
     .links .article-title,
     .changelog > h1 {
         font-family: "LXGW WenKai", var(--article-font-family);
