@@ -5,23 +5,35 @@
 
 {{- $readingPage := and .IsPage (in (slice "post" "chapters") .Section) -}}
 {{- $titleList := or .IsHome (eq .Layout "archives") (eq .Kind "term") (and .IsSection (eq .Section "post")) -}}
-{{- $needsListFonts := and $titleList (or
-    (where .Site.RegularPages "Params.title_lang" "ne" nil)
-    (where .Site.RegularPages "Params.description_lang" "ne" nil)
-) -}}
-{{- if or $readingPage $needsListFonts }}
+{{- if or $readingPage $titleList }}
 <link rel="stylesheet" href="{{ "fonts/reading-v1/fonts.css" | relURL }}">
+{{- end }}
+{{- if or $readingPage $titleList (eq .Layout "search") }}
+<link rel="stylesheet" href="{{ "fonts/reading-v1/klee/fonts.css" | relURL }}">
 <link rel="stylesheet" href="{{ "fonts/reading-v1/reader.css" | relURL }}">
 {{- end }}
 
 <link rel="stylesheet" href="{{ "fonts/wenkai-v1/fonts.css" | relURL }}">
+<link rel="stylesheet" href="{{ "fonts/wenkai-v1/regular.css" | relURL }}">
+{{/* 搜索结果由主题动态生成，没有 lang。用索引里的作品链接匹配标题语言。 */}}
+{{- $searchPages := slice }}
+{{- if eq .Layout "search" }}
+    {{- $searchPages = partial "helper/pages.html" .Site.Home }}
+{{- end }}
 <style>
-    {{/* 搜索结果由主题动态生成，没有 lang。用搜索索引里相同的作品链接匹配中文标题。 */}}
-    {{- if eq .Layout "search" }}
-        {{- range partial "helper/pages.html" .Site.Home }}
-            {{- if hasPrefix (lower (partial "helper/title-lang" .)) "zh" }}
+    {{- range $searchPages }}
+        {{- if hasPrefix (lower (partial "helper/title-lang" .)) "ja" }}
     .search-result--list a[href="{{ .RelPermalink }}"] .article-title,
-            {{- end }}
+        {{- end }}
+    {{- end }}
+    :is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="ja"] {
+        font-family: var(--reading-ja);
+        font-weight: 600;
+    }
+
+    {{- range $searchPages }}
+        {{- if hasPrefix (lower (partial "helper/title-lang" .)) "zh" }}
+    .search-result--list a[href="{{ .RelPermalink }}"] .article-title,
         {{- end }}
     {{- end }}
     :is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="zh"],
@@ -32,11 +44,8 @@
         font-family: "LXGW WenKai", var(--article-font-family);
         font-weight: 500;
     }
-    /* 中文章名被选中时，其他选项仍按各自的语言显示。 */
-    #chapter-select[lang|="zh"] option:not([lang|="zh"]) {
+    /* 其他语言的选项不继承当前中日文章名的字重。 */
+    #chapter-select:is([lang|="zh"], [lang|="ja"]) option:not([lang|="zh"], [lang|="ja"]) {
         font-weight: normal;
-    }
-    #chapter-select[lang|="zh"] option:not([lang]) {
-        font-family: var(--base-font-family);
     }
 </style>

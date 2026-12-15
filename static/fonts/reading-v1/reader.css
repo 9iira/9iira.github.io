@@ -14,24 +14,22 @@
 }
 
 :root {
-  /* Web Kana 与日文正文共用站内 Noto Serif JP 字体文件。 */
-  --reading-zh: "Web Kana", "Noto Serif SC", "Noto Serif SC Variable", "Noto Serif JP Variable", "Songti SC", serif;
-  --reading-ja: "Noto Serif JP Variable", "Noto Serif SC Variable", "Hiragino Mincho ProN", serif;
-  --reading-en: "Commissioner", var(--reading-zh);
+  /* 日文缺字时使用原有的 Noto 字体。其他语言的字形顺序保持不变。 */
+  --reading-fallback: "Klee Kana", "Web Kana", "Noto Serif SC", "Noto Serif SC Variable", "Noto Serif JP Variable", "Songti SC", serif;
+  --reading-zh: "LXGW WenKai SC", var(--reading-fallback);
+  --reading-ja: "Klee One", "Noto Serif JP Variable", "Noto Serif SC Variable", "Hiragino Mincho ProN", serif;
+  --reading-en: "Commissioner", var(--reading-fallback);
 }
 
-/* title_lang 只控制作品名和章名。没有标注时沿用主题标题样式。 */
-:is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="ja"] {
-  font-family: var(--reading-ja);
-}
-
+/* 中日文标题与搜索结果的字重在 head/custom-font.html 中统一设置。 */
 :is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="en"] {
-  font-family: "Fraunces", var(--reading-zh);
+  font-family: "Fraunces", var(--reading-fallback);
 }
 
 /* description_lang 单独设置简介字体，保留卡片的字号和颜色。 */
 .article-subtitle[lang|="ja"] {
   font-family: var(--reading-ja);
+  font-weight: 400;
 }
 
 .article-subtitle[lang|="en"] {
@@ -51,7 +49,7 @@ article.main-article > .article-header ~ .article-content {
 
 .work-body > .article-content[lang|="ja"],
 article.main-article > .article-header ~ .article-content[lang|="ja"],
-.main-article > .article-content [lang|="ja"] {
+.article-content [lang|="ja"] {
   font-family: var(--reading-ja);
 }
 

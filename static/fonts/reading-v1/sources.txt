@@ -4,4 +4,10 @@ Fontsource packages (5.3.2)
 https://registry.npmjs.org/@fontsource-variable/noto-serif-sc/-/noto-serif-sc-5.3.2.tgz
 https://registry.npmjs.org/@fontsource-variable/noto-serif-jp/-/noto-serif-jp-5.3.2.tgz
 The WOFF2 files are unmodified. Stylesheets combine the two Fontsource styles and add a kana-only CSS family referencing the same JP files.
-Japanese titles and text use the bundled Noto Serif JP web fonts.
+Noto Serif JP remains available for missing glyphs and Web Kana.
+
+Klee One 1.000 / Fontworks · https://github.com/fontworks-fonts/Klee
+KleeOne-Regular.ttf (400) and KleeOne-SemiBold.ttf (600) from fonts/ttf.
+Self-hosted WOFF2 subsets made with fontTools, under SIL OFL 1.1 (klee/OFL.txt).
+The core files cover kana, punctuation and common title characters. The other
+files cover the remaining glyphs, grouped using the Noto Serif JP ranges above.

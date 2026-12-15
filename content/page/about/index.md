@@ -48,8 +48,8 @@ comments: false
 由 [GitHub Actions](https://github.com/features/actions) 自动发布到 [GitHub Pages](https://pages.github.com/)。\
 留言和点心用的是 [Waline](https://waline.js.org/)。
 
-- 中文标题用[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)（Medium），正文用 [Noto Serif SC](https://fonts.google.com/specimen/Noto+Serif+SC)。
-- 日文标题和正文都用 [Noto Serif JP](https://fonts.google.com/specimen/Noto+Serif+JP)。
+- 中文用[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)，标题用 Medium（500），正文和其他中文用 Regular（400）。
+- 日文用 [Klee One](https://github.com/fontworks-fonts/Klee)，标题用 SemiBold（600），简介和正文用 Regular（400）。
 - 英文标题用 [Fraunces](https://fonts.google.com/specimen/Fraunces)，正文用 [Commissioner](https://fonts.google.com/specimen/Commissioner)。
 - 菜单和日期里的西文字体是 [Lato](https://fonts.google.com/specimen/Lato)。
 

@@ -1,3 +1,22 @@
+/* Regular 的网页字体仅包含汉字和中文标点，字母与数字沿用 Stack 的字体。 */
+:root {
+  --ui-original: "Lato", var(--sys-font-family), sans-serif;
+  --base-font-family: "LXGW WenKai SC", var(--ui-original);
+}
+
+/* 日文站名和未标注语言的外文章名保留原来的字体。 */
+.site-name,
+.site-footer .copyright,
+.article-title-wrapper .article-title:not([lang]),
+.archives-group .article-title:not([lang]),
+.search-result--list .article-title,
+.story-chapter-list a:not([lang]),
+.chapter-book-link span:not([lang]),
+#chapter-select:not([lang]),
+#chapter-select option:not([lang]) {
+  font-family: var(--ui-original);
+}
+
 :root:not([data-scheme="dark"]) {
   --body-background: #f7f4ee;
 }
