@@ -51,7 +51,7 @@ comments: false
 
 - 中文用[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)，标题用 Medium（500），正文和其他中文用 Regular（400）。
 - 日文用 [Klee One](https://github.com/fontworks-fonts/Klee)，标题用 SemiBold（600），简介和正文用 Regular（400）。
-- 英文标题用 [Fraunces](https://fonts.google.com/specimen/Fraunces)，正文用 [Commissioner](https://fonts.google.com/specimen/Commissioner)。
+- 英文标题用 [Indie Flower](https://fonts.google.com/specimen/Indie+Flower)，简介和正文用 [Klee One](https://github.com/fontworks-fonts/Klee)，都是 Regular（400）。
 - 菜单和日期里的西文字体是 [Lato](https://fonts.google.com/specimen/Lato)。
 
 

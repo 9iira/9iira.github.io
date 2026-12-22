@@ -1,32 +1,43 @@
-/* Fontsource 的拉丁字母子集。字体和许可证都在 latin 目录。 */
+/* 英文标题按试排放大 10%，正文和菜单的字号不变。 */
 @font-face {
-  font-family: "Fraunces";
-  src: url("latin/fraunces-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Indie Flower";
+  src: url("latin/indie-flower-regular.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
+  size-adjust: 110%;
+}
+
+/* 中英文混排时仅替换英文字母，复用日文的字体文件。 */
+@font-face {
+  font-family: "Klee Latin";
+  src: url("klee/klee-400-core.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0041-005A, U+0061-007A;
 }
 
 @font-face {
-  font-family: "Commissioner";
-  src: url("latin/commissioner-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Klee Latin";
+  src: url("klee/klee-600-core.woff2") format("woff2");
+  font-weight: 600;
   font-display: swap;
+  unicode-range: U+0041-005A, U+0061-007A;
 }
 
 :root {
-  /* 日文缺字时使用原有的 Noto 字体。其他语言的字形顺序保持不变。 */
+  /* 日文缺字时保留 Noto 字体作为后备。 */
   --reading-fallback: "Klee Kana", "Web Kana", "Noto Serif SC", "Noto Serif SC Variable", "Noto Serif JP Variable", "Songti SC", serif;
-  --reading-zh: "LXGW WenKai SC", var(--reading-fallback);
+  --reading-zh: "LXGW WenKai SC", "Klee Latin", var(--reading-fallback);
   --reading-ja: "Klee One", "Noto Serif JP Variable", "Noto Serif SC Variable", "Hiragino Mincho ProN", serif;
-  --reading-en: "Commissioner", var(--reading-fallback);
-}
-
-/* 中日文标题与搜索结果的字重在 head/custom-font.html 中统一设置。 */
-:is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="en"] {
-  font-family: "Fraunces", var(--reading-fallback);
+  --reading-en: "Klee One", var(--reading-zh);
 }
 
 /* description_lang 单独设置简介字体，保留卡片的字号和颜色。 */
+.article-subtitle:not([lang]),
+.article-subtitle[lang|="zh"] {
+  font-family: "Klee Latin", var(--base-font-family);
+}
+
 .article-subtitle[lang|="ja"] {
   font-family: var(--reading-ja);
   font-weight: 400;
@@ -34,6 +45,7 @@
 
 .article-subtitle[lang|="en"] {
   font-family: var(--reading-en);
+  font-weight: 400;
 }
 
 /* body_lang 控制正文，局部的 lang 标记可以单独切换字体。 */
@@ -55,7 +67,7 @@ article.main-article > .article-header ~ .article-content[lang|="ja"],
 
 .work-body > .article-content[lang|="en"],
 article.main-article > .article-header ~ .article-content[lang|="en"],
-.main-article > .article-content [lang|="en"] {
+.article-content [lang|="en"] {
   font-family: var(--reading-en);
 }
 

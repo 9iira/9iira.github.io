@@ -1,10 +1,12 @@
-{{/* 手写的 title_lang 优先。含假名的作品名和章名默认用日文，只有汉字时默认用中文。 */}}
+{{/* 手写的 title_lang 优先。含假名时默认用日文，含汉字时用中文，Chapter 加序号的章名用英文。 */}}
 {{- $lang := .Params.title_lang | default "" -}}
 {{- if and (not $lang) .IsPage (in (slice "post" "chapters") .Section) -}}
     {{- if findRE `[\p{Hiragana}\p{Katakana}]` .Title 1 -}}
         {{- $lang = "ja" -}}
     {{- else if findRE `\p{Han}` .Title 1 -}}
         {{- $lang = "zh" -}}
+    {{- else if and (eq .Section "chapters") (findRE `(?i)^chapter\s+[0-9]+$` .Title 1) -}}
+        {{- $lang = "en" -}}
     {{- end -}}
 {{- end -}}
 {{- return $lang -}}

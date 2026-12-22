@@ -22,6 +22,16 @@
 {{- end }}
 <style>
     {{- range $searchPages }}
+        {{- if hasPrefix (lower (partial "helper/title-lang" .)) "en" }}
+    .search-result--list a[href="{{ .RelPermalink }}"] .article-title,
+        {{- end }}
+    {{- end }}
+    :is(.article-title, .story-chapter-list a, .chapter-book-link span, #chapter-select, #chapter-select option)[lang|="en"] {
+        font-family: "Indie Flower", var(--reading-en);
+        font-weight: 400;
+    }
+
+    {{- range $searchPages }}
         {{- if hasPrefix (lower (partial "helper/title-lang" .)) "ja" }}
     .search-result--list a[href="{{ .RelPermalink }}"] .article-title,
         {{- end }}

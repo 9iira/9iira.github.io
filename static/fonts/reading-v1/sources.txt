@@ -11,3 +11,9 @@ KleeOne-Regular.ttf (400) and KleeOne-SemiBold.ttf (600) from fonts/ttf.
 Self-hosted WOFF2 subsets made with fontTools, under SIL OFL 1.1 (klee/OFL.txt).
 The core files cover kana, punctuation and common title characters. The other
 files cover the remaining glyphs, grouped using the Noto Serif JP ranges above.
+
+Indie Flower 2.000 / The Indie Flower Authors
+https://github.com/google/fonts/tree/main/ofl/indieflower
+IndieFlower-Regular.ttf (400) converted to WOFF2 with fontTools, retaining
+all original characters. SIL OFL 1.1 (latin/OFL-indie-flower.txt).
+English body text shares the Klee One web fonts with Japanese.
