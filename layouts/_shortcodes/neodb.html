@@ -1,0 +1,70 @@
+{{- /* 第一个参数为 NeoDB 或豆瓣等网站的条目链接。条目数据在 Hugo 构建时获取，读者无需调用 API。 */ -}}
+{{- $url := strings.TrimSpace (default "" (.Get 0)) -}}
+{{- $api := "" -}}
+{{- with (try (urls.Parse $url)).Value -}}
+  {{- if and (in (slice "http" "https") .Scheme) .Hostname (not .User) -}}
+    {{- if in (slice "neodb.social" "www.neodb.social") (lower .Hostname) -}}
+      {{- $path := strings.TrimSuffix "/" .Path -}}
+      {{- if findRE `^/(book|movie|tv(/season|/episode)?|podcast(/episode)?|album|game|performance(/production)?|people)/[a-zA-Z0-9_-]+$` $path -}}
+        {{- $api = print "https://neodb.social/api" $path -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $api = print "https://neodb.social/api/catalog/fetch?url=" (urlquery $url) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $item := dict -}}
+{{- if $api -}}
+  {{- $opts := dict
+    "timeout" "8s"
+    "key" (print $api (now.Format "2006-01-02"))
+    "headers" (dict "Accept" "application/json" "Accept-Language" "zh-CN,zh;q=0.9" "User-Agent" (printf "Hugo/NeoDB-Card (+%s)" .Site.BaseURL))
+  -}}
+  {{- /* 网络超时、404、非 JSON 响应均回退到原链接，避免中断发布。 */ -}}
+  {{- with (try (resources.GetRemote $api $opts)).Value -}}
+    {{- with (try (transform.Unmarshal (dict "format" "json") .)).Value -}}
+      {{- if reflect.IsMap . -}}{{- $item = . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $title := or $item.display_title $item.title -}}
+{{- if $title -}}
+  {{- $score := 0.0 -}}
+  {{- with $item.rating -}}
+    {{- if findRE `^([0-9](\.[0-9]+)?|10(\.0+)?)$` (string .) -}}
+      {{- $score = float . -}}
+    {{- end -}}
+  {{- end -}}
+<div class="db-card">
+  {{- with $item.cover_image_url }}
+    {{- if hasPrefix (string .) "https://" }}
+  <div class="db-card-cover">
+    <img src="{{ . }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  </div>
+    {{- end }}
+  {{- end }}
+  <div class="db-card-content">
+    <div class="db-card-heading">
+      <a class="db-card-title" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $title }}</a>
+      {{- with $item.category }}<span class="db-card-category">{{ . }}</span>{{ end }}
+    </div>
+    {{- if gt $score 0 }}
+    <div class="db-card-rating" role="img" aria-label="NeoDB 评分 {{ printf "%.1f" $score }} 分，满分 10 分">
+      <span class="db-card-stars" aria-hidden="true"><span style="width: {{ mul $score 10 }}%"></span></span>
+      {{ printf "%.1f" $score }}
+    </div>
+    {{- else }}
+    <div class="db-card-rating db-card-unrated">评分人数不足</div>
+    {{- end }}
+    {{- with or $item.brief $item.description }}
+    <div class="db-card-abstract" tabindex="0">{{ . }}</div>
+    {{- end }}
+  </div>
+</div>
+{{- else if $api -}}
+<div class="db-card db-card-fallback"><a href="{{ $url }}" target="_blank" rel="noopener noreferrer">暂时无法加载条目，查看原链接 ↗</a></div>
+{{- else -}}
+<div class="db-card db-card-fallback">请填写有效的 NeoDB 条目链接或支持的网站链接。</div>
+{{- end -}}
