@@ -1,5 +1,6 @@
 ---
 title: "luce stellare"
+title_lang: en
 slug: luce-stellare
 description: |-
   关于拉文克劳蓝和自己的黑魔法防御术教授绿的这样那样的故事

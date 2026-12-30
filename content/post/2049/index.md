@@ -1,5 +1,6 @@
 ---
 title: "2049"
+title_lang: en
 slug: 2049
 description: "当红偶像彦卿x影帝景元，现代架空背景"
 date: 2023-08-12T00:00:00+01:00
