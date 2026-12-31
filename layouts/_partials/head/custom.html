@@ -127,3 +127,13 @@
 })();
 </script>
 {{ end }}
+
+{{/* Umami 只在正式网站上统计浏览量。 */}}
+{{ if and hugo.IsProduction (not hugo.IsServer) }}
+<script defer src="https://cloud.umami.is/script.js"
+        data-website-id="488ab6ee-ca69-4d26-86c3-0416c3ecdd4f"
+        data-domains="itsukazuki.homes"
+        data-exclude-search="true"
+        data-exclude-hash="true"
+        data-do-not-track="true"></script>
+{{ end }}
