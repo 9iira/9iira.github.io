@@ -1,6 +1,6 @@
 ---
 title: "年终总结之今年的我是好狗狗吗"
-slug: 2026年终总结
+slug: 2026-review
 description: "2026年终总结"
 date: 2026-12-31T15:01:35+01:00
 draft: false
